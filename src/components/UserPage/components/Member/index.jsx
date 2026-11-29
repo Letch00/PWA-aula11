@@ -6,6 +6,8 @@ import { CameraMedia } from "../../../CameraMedia";
 import { usePostData } from "../../../AdminPage/hooks/usePostData";
 import { useGetMember } from "../../../../hooks/useGetMember";
 import { getMember, createMember } from "../../../../services/api/member";
+import { apiOrigin } from "../../../../services/api/config";
+
 export const Member = ({ user }) => {
     
     const photoOrigin = apiOrigin || "http://127.0.0.1:3000";
