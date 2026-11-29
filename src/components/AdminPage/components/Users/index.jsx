@@ -8,6 +8,7 @@ import { usePostData } from "../../hooks/usePostData";
 import { useGetData } from "../../hooks/useGetData";
 import { getUsers, createUser } from "../../../../services/api/users";
 import { TabContext } from "../../contexts";
+import { apiFetch } from "../../../../services/api/config";
 
 const Users = () => {
   const { register, handleSubmit } = useForm();
@@ -49,7 +50,7 @@ const Users = () => {
       role: { name: "user", scope: "notMember" },
     };
 
-    fetch("/api/users", {
+    apiFetch("/users", {
       headers: { "Content-Type": "application/json" },
       method: "POST",
       body: JSON.stringify(newData),
