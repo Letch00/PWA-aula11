@@ -1,7 +1,7 @@
 import { io } from "socket.io-client";
-
+import { apiOrigin } from "../services/api/config";
 //Create socket
-const socket = io();
+const socket = apiOrigin ? io(apiOrigin) : io();
 
 export const initSocket = () => {
     console.log("Inicializando socket..");

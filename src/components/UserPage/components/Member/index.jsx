@@ -8,7 +8,7 @@ import { useGetMember } from "../../../../hooks/useGetMember";
 import { getMember, createMember } from "../../../../services/api/member";
 export const Member = ({ user }) => {
     
-    const localhost = "http://127.0.0.1:3000";
+    const photoOrigin = apiOrigin || "http://127.0.0.1:3000";
     const [showForm, setShowForm] = useState(false);
     const [imageSrc, setImageSrc] = useState(null);
     const { isLoading: isLoadingPost, addData } = usePostData((data) =>
@@ -73,7 +73,7 @@ export const Member = ({ user }) => {
                                         <label className={styles.label} for="taxNumber">
                                             Photo:
                                         </label>
-                                        <img alt="" src={`${localhost}/${member.photo}`} />
+                                        <img alt="" src={`${photoOrigin}/${member.photo.replace(/^\/+/, "")}`} />
                                     </div>
                                 </>
                             )}

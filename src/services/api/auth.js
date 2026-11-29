@@ -6,3 +6,4 @@ export const login = (data) =>
         method: "POST",
         body: JSON.stringify(data),
     }).then((r) => r.json());
+
