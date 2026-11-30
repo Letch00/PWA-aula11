@@ -86,7 +86,7 @@ import isEmpty from "lodash/isEmpty"
 export interface LoginFormProps {
   title: string;
   role: string;
-  data: object
+  data?: object
 }
 
 
