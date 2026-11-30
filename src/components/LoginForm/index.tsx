@@ -90,7 +90,7 @@ export interface LoginFormProps {
 }
 
 
-const LoginForm = ({ title, role, data }) => {
+const LoginForm = ({ title, role, data }: LoginFormProps) => {
   const { register, handleSubmit } = useForm();
   const [isLogged, setLogged] = useState(false);
 
