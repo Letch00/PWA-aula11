@@ -1,6 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 
-export const useGetMember = (service, userId) => {
+
+export interface GetMemberProps {
+    userId: Number;
+}
+
+
+export const useGetMember = (
+    service: (userId: string) => Promise<Member>,
+    userId: string
+    ): GetMember => {
     const [isError, setError] = useState(false);
     const [isLoading, setLoading] = useState(false);
     const [member, setMember] = useState({

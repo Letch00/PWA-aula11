@@ -4,12 +4,14 @@ import { Container, Row, Col, Button } from "reactstrap";
 import styles from "./styles.module.scss";
 import { CameraMedia } from "../../../CameraMedia";
 import { usePostData } from "../../../AdminPage/hooks/usePostData";
-import { useGetMember } from "../../../../hooks/useGetMember";
+import { useGetMember, GetMember} from "../../../../hooks/useGetMember";
 import { getMember, createMember } from "../../../../services/api/member";
 import { apiOrigin } from "../../../../services/api/config";
 
+const { member } = useGetMember(getMember, user._id);
+
 export const Member = ({ user }) => {
-    
+
     const photoOrigin = apiOrigin || "http://127.0.0.1:3000";
     const [showForm, setShowForm] = useState(false);
     const [imageSrc, setImageSrc] = useState(null);
