@@ -4,12 +4,13 @@
         "jsx": "react-jsx",
         "allowJs": true,
         "checkJs": false,
+        "noEmit": true, // Sem esta linha o ficheiro dá erro no inicio do { por alguma razão
         "types": [
             "node",
             "vite/client",
             "react",
             "react-dom",
-            "reactstrap",
+            "reactstrap"
         ]
     },
     "include": [

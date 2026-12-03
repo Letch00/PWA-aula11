@@ -8,20 +8,30 @@ import { useGetMember, GetMember} from "../../../../hooks/useGetMember";
 import { getMember, createMember } from "../../../../services/api/member";
 import { apiOrigin } from "../../../../services/api/config";
 
-const { member } = useGetMember(getMember, user._id);
+export interface MemberProps {
+    user: {
+        _id: string;
+        role?: { scope: string[] };
+    };
+}
 
-export const Member = ({ user }) => {
+interface MemberForm {
+    taxNumber: string;
+}
+
+
+export const Member = ({ user }: MemberProps) => {
 
     const photoOrigin = apiOrigin || "http://127.0.0.1:3000";
     const [showForm, setShowForm] = useState(false);
     const [imageSrc, setImageSrc] = useState(null);
-    const { isLoading: isLoadingPost, addData } = usePostData((data) =>
+    const { isLoading: isLoadingPost, addData } = usePostData((data:object) =>
         createMember(user._id, data)
     )
     const { member } = useGetMember(getMember, user._id);
-    const { register, handleSubmit, reset } = useForm();
+    const { register, handleSubmit, reset } = useForm<MemberForm>();
     const isMember = user.role ? user.role.scope.includes("member") : false;
-    const addMember = (data) => {
+    const addMember = (data: MemberForm) => {
         const body = {
             ...data,
             base64image: imageSrc,
@@ -47,14 +57,13 @@ export const Member = ({ user }) => {
                         {!isMember && (
                             <form className={styles.form} onSubmit={handleSubmit(addMember)}>
                                 <div className={styles.field}>
-                                    <label className={styles.label} for="taxNumber">
+                                    <label className={styles.label} htmlFor="taxNumber">
                                         Tax Number:
                                     </label>
                                     <input
                                         id="taxNumber"
                                         type="name"
-                                        name="taxNumber"
-                                        required="required"
+                                        required
                                         {...register("taxNumber")}
                                     />
                                 </div>
@@ -68,13 +77,13 @@ export const Member = ({ user }) => {
                             isMember && (
                                 <>
                                     <div className={styles.field}>
-                                        <label className={styles.label} for="taxNumber">
+                                        <label className={styles.label} htmlFor="taxNumber">
                                             Tax Number:
                                         </label>
                                         <span>{member.taxNumber}</span>
                                     </div>
                                     <div className={styles.field}>
-                                        <label className={styles.label} for="taxNumber">
+                                        <label className={styles.label} htmlFor="taxNumber">
                                             Photo:
                                         </label>
                                         <img alt="" src={`${photoOrigin}/${member.photo.replace(/^\/+/, "")}`} />

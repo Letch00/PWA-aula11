@@ -74,6 +74,9 @@ export default LoginForm;
  */
 
 
+
+
+/* TAVA ASSIM
 import { useForm } from "react-hook-form";
 import { Row } from "reactstrap";
 import { Navigate } from "react-router-dom";
@@ -81,7 +84,7 @@ import { useEffect, useState } from "react";
 import _ from "lodash";
 import styles from "./styles.module.scss";
 import { login } from "../../services/api/auth";
-
+import isEmpty from "lodash/isEmpty"
 
 export interface LoginFormProps {
   title: string;
@@ -131,11 +134,86 @@ const LoginForm = ({ title, role, data }: LoginFormProps) => {
         <form className={styles.formLogin} onSubmit={handleSubmit(onSubmit)}>
           <div className={styles.field}>
             <label className={styles.label} htmlFor="name">Name:</label>
-            <input id="name" name="name" required {...register("name")} />
+            <input id="name"  name="name" required {...register("name")} />
           </div>
           <div className={styles.field}>
             <label className={styles.label} htmlFor="password">Password:</label>
             <input id="password" name="password" type="password" required {...register("password")} />
+          </div>
+          <input className="submit" type="submit" />
+        </form>
+      </div>
+    </Row>
+  );
+};
+
+export default LoginForm; */
+
+import { useForm } from "react-hook-form";
+import { Row } from "reactstrap";
+import { Navigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import styles from "./styles.module.scss";
+import { login } from "../../services/api/auth";
+import isEmpty from "lodash/isEmpty";
+
+export interface LoginFormProps {
+  title: string;
+  role: string;
+  data?: object;
+}
+
+export interface Credentials {
+  name: string;
+  password: string;
+}
+
+const LoginForm = ({ title, role, data }: LoginFormProps) => {
+  const { register, handleSubmit } = useForm<Credentials>();
+  const [isLogged, setLogged] = useState(false);
+
+  const authenticate = (credentials: Credentials | object) => {
+    login(credentials)
+      .then((response) => {
+        if (response.auth) {
+          setLogged(response.auth);
+        } else {
+          alert("Login failed");
+        }
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+      });
+  };
+
+  const onSubmit = (formData: Credentials) => authenticate(formData);
+
+  useEffect(() => {
+    if (!isEmpty(data)) {
+      authenticate(data);
+    }
+  }, [data]);
+
+  if (isLogged) {
+    return role === "admin" ? (
+      <Navigate to="/admin" replace={true} />
+    ) : (
+      <Navigate to="/user" replace={true} />
+    );
+  }
+
+  return (
+    <Row align="middle" justify="center">
+      <div className={styles.loginForm}>
+        <h2>{title}</h2>
+        <form className={styles.formLogin} onSubmit={handleSubmit(onSubmit)}>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="name">Name:</label>
+            <input id="name" required {...register("name")} />
+          </div>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="password">Password:</label>
+            <input id="password" type="password" required {...register("password")} />
           </div>
           <input className="submit" type="submit" />
         </form>

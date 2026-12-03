@@ -5,15 +5,27 @@ export interface GetMemberProps {
     userId: Number;
 }
 
+export interface Member {               //SEM ISTO DA ERRO
+    taxNumber: string;
+    photo: string;
+}
+
+export interface GetMember {           //SEM ISTO DA ERRO
+    member: Member;
+    isError: boolean;
+    isLoading: boolean;
+    load: () => void;
+}
 
 export const useGetMember = (
     service: (userId: string) => Promise<Member>,
     userId: string
-    ): GetMember => {
+): GetMember => {
     const [isError, setError] = useState(false);
     const [isLoading, setLoading] = useState(false);
-    const [member, setMember] = useState({
-        data: {},
+    const [member, setMember] = useState<Member>({
+        taxNumber: "",
+        photo: "",
     });
 
     const fetchingData = useCallback(() => {
