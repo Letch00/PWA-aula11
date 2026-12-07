@@ -26,7 +26,7 @@ export const Member = ({ user }: MemberProps) => {
     const [showForm, setShowForm] = useState(false);
     const [imageSrc, setImageSrc] = useState(null);
     const { isLoading: isLoadingPost, addData } = usePostData((data:object) =>
-        createMember(user._id, data)
+        createMember(user?._id, data)
     )
     const { member } = useGetMember(getMember, user._id);
     const { register, handleSubmit, reset } = useForm<MemberForm>();
