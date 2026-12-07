@@ -28,7 +28,7 @@ export const Member = ({ user }: MemberProps) => {
     const { isLoading: isLoadingPost, addData } = usePostData((data:object) =>
         createMember(user?._id, data)
     )
-    const { member } = useGetMember(getMember, user._id);
+    const { member } = useGetMember(getMember, user?._id);
     const { register, handleSubmit, reset } = useForm<MemberForm>();
     const isMember = user.role ? user.role.scope.includes("member") : false;
     const addMember = (data: MemberForm) => {
