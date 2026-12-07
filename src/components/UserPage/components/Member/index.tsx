@@ -20,7 +20,7 @@ interface MemberForm {
 }
 
 
-export const Member = ({ user }: MemberProps) => {
+export const Member = ({ user={ _id: "" } }: MemberProps) => {
 
     const photoOrigin = apiOrigin || "http://127.0.0.1:3000";
     const [showForm, setShowForm] = useState(false);
