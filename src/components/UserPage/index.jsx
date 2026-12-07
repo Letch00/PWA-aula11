@@ -40,11 +40,7 @@ const UserPage = () => {
         },
         {
             id: "2",
-            children: <Tickets />,
-        },
-        {
-            id: "3",
-            children: <Member user={user.data} />,
+            children: <Tickets />
         }
     ];
 
